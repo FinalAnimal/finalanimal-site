@@ -106,6 +106,15 @@
       margin-bottom: 26px;
     }
 
+
+    /* ── PRESS ── */
+    .press-entry { text-decoration: none; grid-template-columns: 150px 1fr; }
+    .press-entry .entry-title { transition: color .2s; }
+    .press-entry:hover .entry-title { color: var(--accent, #fff); }
+    .press-entry .entry-title::after { content: " ↗"; font-size: 14px; color: var(--text-faint); }
+    .entry-link { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+    .entry-link:hover { text-decoration-color: currentColor; }
+
     /* ── SELECTED LIST ── */
     .entry {
       display: grid;
@@ -226,7 +235,7 @@
       <div class="entry-detail">
         EU-funded immersive installation. A 20m square room of projected point clouds —
         dying ash trees scanned and rendered as light. Headline commission,
-        Galway International Arts Festival. 14,000+ attendees.
+        <a class="entry-link" href="https://www.giaf.ie/tours/funeral-for-ashes" target="_blank" rel="noopener">Galway International Arts Festival</a>. 14,000+ attendees.
       </div>
     </div>
   </div>
@@ -270,11 +279,55 @@
     <div>
       <div class="entry-title">Mindscapes</div>
       <div class="entry-detail">
-        Group exhibition with the Scientific Arts Lab, University of Galway.
+        <a class="entry-link" href="https://universityofgalway.ie/about-us/news-and-events/news-archive/2023/july/university-of-galway-exhibition-focuses-on-mental-health.html" target="_blank" rel="noopener">Group exhibition</a> with the Scientific Arts Lab, University of Galway.
         Invited to present at MAAT Lisbon following the exhibition.
       </div>
     </div>
   </div>
+
+  <div class="rule"></div>
+
+  <div class="section-label">PRESS</div>
+
+  <a class="entry press-entry" href="https://www.irishtimes.com/culture/art/2025/07/05/an-irish-industrial-folly-spawns-a-new-generation-of-cutting-edge-creativity" target="_blank" rel="noopener">
+    <div class="entry-year">The Irish Times</div>
+    <div>
+      <div class="entry-title">An Irish industrial folly spawns a new generation of cutting-edge creativity</div>
+      <div class="entry-detail">Gemma Tipton on Funeral for Ashes. July 2025.</div>
+    </div>
+  </a>
+
+  <a class="entry press-entry" href="https://www.giaf.ie/media/news/giaf-to-become-climate-transition-lab-during-this-years-festival" target="_blank" rel="noopener">
+    <div class="entry-year">Galway International Arts Festival</div>
+    <div>
+      <div class="entry-title">GIAF to become Climate Transition Lab during this year’s festival</div>
+      <div class="entry-detail">Funeral for Ashes as the festival’s climate case study. July 2025.</div>
+    </div>
+  </a>
+
+  <a class="entry press-entry" href="https://www.irishartsreview.com/events/galway-visual-highlights/" target="_blank" rel="noopener">
+    <div class="entry-year">Irish Arts Review</div>
+    <div>
+      <div class="entry-title">Galway: Visual Highlights</div>
+      <div class="entry-detail">Funeral for Ashes at the GIAF Climate Lab. July 2025.</div>
+    </div>
+  </a>
+
+  <a class="entry press-entry" href="https://www.broadwayworld.com/scotland/article/Galway-International-Arts-Festival-Will-Become-Climate-Transition-Lab-During-This-Years-Festival-20250716" target="_blank" rel="noopener">
+    <div class="entry-year">BroadwayWorld</div>
+    <div>
+      <div class="entry-title">Galway International Arts Festival will become Climate Transition Lab</div>
+      <div class="entry-detail">July 2025.</div>
+    </div>
+  </a>
+
+  <a class="entry press-entry" href="https://advertiser.ie/galway/article/150124/performing-arts-for-all-the-senses" target="_blank" rel="noopener">
+    <div class="entry-year">Galway Advertiser</div>
+    <div>
+      <div class="entry-title">Performing arts for all the senses</div>
+      <div class="entry-detail">SYNAESTHESIA, with projections by Final Animal. March 2026.</div>
+    </div>
+  </a>
 </main>
 
 <footer class="footer">
