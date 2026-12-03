@@ -6,6 +6,10 @@ import {
 } from './gestures.js';
 
 const $ = id => document.getElementById(id);
+// ?embed: running inside the Work page's panel. The panel has its own close and
+// full-screen buttons, and the visitor already pressed Play there.
+const EMBED = new URLSearchParams(location.search).has('embed');
+if (EMBED) for (const id of ['home', 'exit', 'info']) document.getElementById(id).hidden = true;
 const video = $('cam'), canvas = $('view'), g = canvas.getContext('2d');
 
 // Report errors and a heartbeat to serve.py's /log, which prints them.
@@ -444,3 +448,5 @@ function draw() {
 
 // Also resume sound from the top-bar buttons, which sit over the canvas.
 $('bar').addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') ctx.resume(); });
+
+if (EMBED) $('go').click();

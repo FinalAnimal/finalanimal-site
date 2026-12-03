@@ -56,7 +56,7 @@ html, body {
   background: var(--bg);
 }
 
-#start[hidden], #bar[hidden], #stats[hidden], #home[hidden] { display: none; }
+#start[hidden], #bar[hidden], #stats[hidden], #home[hidden], #exit[hidden], #info[hidden] { display: none; }
 
 a { color: inherit; text-decoration: none; }
 
