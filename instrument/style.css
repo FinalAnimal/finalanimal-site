@@ -50,55 +50,27 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  gap: 22px;
+  padding: 24px;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 35%, #1a1916 0%, var(--bg) 70%);
-  overflow-y: auto;
+  background: var(--bg);
 }
 
-#start[hidden], #bar[hidden], #stats[hidden], #topnav[hidden] { display: none; }
+#start[hidden], #bar[hidden], #stats[hidden], #home[hidden] { display: none; }
 
-.eyebrow {
+a { color: inherit; text-decoration: none; }
+
+#home {
+  position: fixed;
+  top: max(28px, env(safe-area-inset-top));
+  left: 64px;
+  z-index: 2;
   font-size: 11px;
-  font-weight: 400;
   letter-spacing: .16em;
-  color: var(--accent);
+  color: var(--accent-dim);
+  transition: color .3s;
 }
-
-h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(40px, 8vw, 68px);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: .02em;
-}
-
-.lede { margin: 0; color: var(--dim); }
-
-#howto {
-  list-style: none;
-  margin: 4px 0;
-  padding: 0;
-  max-width: 30em;
-  text-align: left;
-  display: grid;
-  gap: 6px;
-  font-size: 15px;
-}
-
-#howto li { padding-left: 16px; position: relative; }
-#howto li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--c, var(--fg));
-}
+#home:hover { color: var(--accent); }
 
 button {
   font: inherit;
@@ -106,21 +78,6 @@ button {
   border: 0;
   cursor: pointer;
 }
-
-#go {
-  margin-top: 10px;
-  padding: 15px 42px;
-  background: rgba(8, 8, 8, .3);
-  border: .5px solid rgba(242, 239, 231, .38);
-  color: var(--fg);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  transition: border-color .4s, letter-spacing .4s, background .4s;
-}
-#go:hover:not(:disabled) { border-color: var(--accent); background: rgba(242, 239, 231, .08); letter-spacing: .28em; }
-#go:disabled { opacity: 0.5; cursor: default; }
 
 .seg {
   display: inline-flex;
@@ -140,33 +97,30 @@ button {
 
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 
-#status { margin: 0; min-height: 1.4em; color: var(--dim); font-size: 14px; }
-#status.error { color: #ff8a80; }
-.small { margin: 0; font-size: 13px; color: var(--accent-dim); max-width: 30em; }
-.credit a { color: var(--accent); border-bottom: .5px solid var(--accent-dim); }
-.credit a:hover { color: var(--fg); }
-a { color: inherit; text-decoration: none; }
-
-#topnav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
+#go {
+  display: inline-flex;
   align-items: center;
-  padding: max(28px, env(safe-area-inset-top)) 64px 28px;
+  gap: 14px;
+  padding: 15px 42px;
+  background: transparent;
+  border: .5px solid rgba(242, 239, 231, .38);
+  color: var(--fg);
   font-size: 11px;
-  letter-spacing: .14em;
+  font-weight: 500;
+  letter-spacing: .22em;
   text-transform: uppercase;
-  pointer-events: none;
+  transition: border-color .4s, letter-spacing .4s, background .4s;
 }
-#topnav a { color: var(--accent-dim); transition: color .3s; pointer-events: all; }
-#topnav a:hover { color: var(--accent); }
-#topnav .nav-links { display: flex; gap: 28px; }
-#start { padding-top: max(80px, env(safe-area-inset-top)); }
+#go .arrow { opacity: .5; transition: transform .4s, opacity .4s; }
+#go:hover:not(:disabled) { border-color: var(--accent); background: rgba(242, 239, 231, .06); letter-spacing: .28em; }
+#go:hover:not(:disabled) .arrow { transform: translateX(4px); opacity: 1; }
+#go:disabled { opacity: .5; cursor: default; }
+
+#status { margin: 0; min-height: 1.4em; color: var(--accent-dim); font-size: 12px; letter-spacing: .04em; }
+#status.error { color: var(--fg); }
+
 @media (max-width: 640px) {
-  #topnav { padding: max(22px, env(safe-area-inset-top)) 24px 22px; }
-  #topnav .nav-links { gap: 18px; }
+  #home { left: 28px; top: max(22px, env(safe-area-inset-top)); }
 }
 
 #bar {

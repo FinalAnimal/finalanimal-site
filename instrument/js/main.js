@@ -61,7 +61,7 @@ function setMode(m) {
   mode = m;
   store.set('hands.mode', m);
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-  $('howto').replaceChildren(...HOWTO[m].map(([c, text]) => {
+  if ($('howto')) $('howto').replaceChildren(...HOWTO[m].map(([c, text]) => {
     const li = document.createElement('li');
     li.style.setProperty('--c', COLORS[c]);
     li.textContent = text;
@@ -118,7 +118,7 @@ $('go').addEventListener('click', async () => {
     performer.onBell = (t, hand) => { rings.push({ t: performance.now(), hand }); pulseUntil = performance.now() + 120; };
     try { edges = new EdgeView(edgeCanvas); } catch (e) { console.warn('edge filter unavailable, showing the plain camera', e); }
     $('start').hidden = true;
-    $('topnav').hidden = true;
+    $('home').hidden = true;
     $('bar').hidden = false;
     running = true;
     nextFrame();
