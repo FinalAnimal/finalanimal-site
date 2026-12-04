@@ -399,6 +399,27 @@
       line-height: 1.6;
       margin-top: 14px;
     }
+    .lb-links {
+      margin-top: 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: .06em;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+    }
+    .lb-links:empty { display: none; }
+    .lb-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(216,212,200,.35);
+      padding-bottom: 2px;
+      transition: color .3s, border-color .3s;
+    }
+    .lb-links a:hover { color: var(--text); border-color: var(--text); }
+    .lb-links a::after { content: ' ↗'; opacity: .6; }
+
     .lb-close {
       font-family: var(--sans);
       font-size: 14px;
@@ -487,6 +508,7 @@
 
   <div class="grid-item tall" data-cat="gallery"
        data-title="Funeral for Ashes"
+       data-links='[{"t": "Galway International Arts Festival", "u": "https://www.giaf.ie/tours/funeral-for-ashes"}, {"t": "The Irish Times", "u": "https://www.irishtimes.com/culture/art/2025/07/05/an-irish-industrial-folly-spawns-a-new-generation-of-cutting-edge-creativity"}, {"t": "Irish Arts Review", "u": "https://www.irishartsreview.com/events/galway-visual-highlights/"}]'
        data-cat-label="GALLERY INSTALLATION"
        data-year="2025–2026"
        data-desc="EU-funded immersive installation. 20m square room of projected point clouds — dying ash trees scanned and rendered as light. Headline commission, Galway International Arts Festival. 14,000+ attendees."
@@ -501,6 +523,7 @@
 
   <div class="grid-item tall" data-cat="gallery"
        data-title="Oscillation"
+       data-links='[{"t": "RTÉ Brainstorm", "u": "https://www.rte.ie/brainstorm/2023/0905/1403452-how-mental-illness-affects-thinking-as-well-as-feeling/"}, {"t": "MAAT conference", "u": "https://www.maat.pt/en/event/international-conference-art-and-health"}]'
        data-mp4="images/oscillation-film.mp4"
        data-cat-label="KINETIC SCULPTURE / SCIENTIFIC"
        data-year="2023"
@@ -529,6 +552,7 @@
 
   <div class="grid-item tall" data-cat="av"
        data-title="Live performance"
+       data-links='[{"t": "Galway Advertiser", "u": "https://advertiser.ie/galway/article/150124/performing-arts-for-all-the-senses"}]'
        data-cat-label="AV / LIVE PERFORMANCE"
        data-year="2024"
        data-desc="Live audiovisual performance centred on SYNAESTHESIA, an event series where sound and image are synthesised together on stage with no separation between musician and visual artist. At its heart is a custom laser harp, designed and engineered from the ground up: interrupting its beams plays audio and drives the live visuals simultaneously, combining laser sensing with MIDI output and real-time visual synthesis.">
@@ -577,6 +601,7 @@
         <div class="lb-cat" id="lb-cat"></div>
         <div class="lb-title" id="lb-title"></div>
         <div class="lb-desc" id="lb-desc"></div>
+        <div class="lb-links" id="lb-links"></div>
       </div>
       <div class="lb-close" onclick="closeLightboxBtn()">[ close ]</div>
     </div>
@@ -682,6 +707,16 @@ document.querySelectorAll('.grid-item').forEach(item => {
     document.getElementById('lb-cat').textContent   = item.dataset.catLabel || '';
     document.getElementById('lb-title').textContent = item.dataset.title    || '';
     document.getElementById('lb-desc').textContent  = item.dataset.desc     || '';
+    // "More" links: open in a new tab so this page stays open behind them.
+    const more = document.getElementById('lb-links');
+    more.innerHTML = '';
+    try {
+      JSON.parse(item.dataset.links || '[]').forEach(l => {
+        const a = document.createElement('a');
+        a.href = l.u; a.textContent = l.t; a.target = '_blank'; a.rel = 'noopener';
+        more.appendChild(a);
+      });
+    } catch (e) {}
 
     media.innerHTML = '';
 
