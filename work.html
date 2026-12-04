@@ -217,6 +217,22 @@
       transition: opacity .5s ease, transform .7s ease;
     }
 
+    .grid-item video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      opacity: .72;
+      transition: opacity .5s ease, transform .7s ease;
+    }
+    .grid-item:hover video { opacity: 1; transform: scale(1.04); }
+    .lb-mp4 {
+      width: 100%;
+      display: block;
+      max-height: 72vh;
+      background: #000;
+    }
+
     .grid-item.tall img { aspect-ratio: 2/3; }
     .grid-item.wide img { aspect-ratio: 16/9; }
     .grid-item.square img { aspect-ratio: 1; }
@@ -457,13 +473,13 @@
 -->
 <div class="grid-wrap" id="grid">
 
-  <div class="grid-item wide" data-cat="gallery"
+  <div class="grid-item tall" data-cat="gallery"
        data-title="Funeral for Ashes"
        data-cat-label="GALLERY INSTALLATION"
        data-year="2025–2026"
        data-desc="EU-funded immersive installation. 20m square room of projected point clouds — dying ash trees scanned and rendered as light. Headline commission, Galway International Arts Festival. 14,000+ attendees."
-       data-video="">
-    <img src="images/funeral-for-ashes-install.jpg" alt="Funeral for Ashes — projected ash tree point cloud filling the installation room" loading="lazy">
+       data-mp4="images/funeral-for-ashes-reel.mp4">
+    <video src="images/funeral-for-ashes-loop.mp4" poster="images/funeral-for-ashes-loop.jpg" autoplay muted loop playsinline aria-label="Visitors moving through the projected forest rooms of Funeral for Ashes"></video>
     <div class="grid-overlay">
       <div class="overlay-cat">GALLERY INSTALLATION</div>
       <div class="overlay-title">Funeral for Ashes</div>
@@ -624,7 +640,13 @@ document.querySelectorAll('.grid-item').forEach(item => {
 
     media.innerHTML = '';
 
-    if (videoId) {
+    if (item.dataset.mp4) {
+      const v = document.createElement('video');
+      v.className = 'lb-mp4';
+      v.src = item.dataset.mp4;
+      v.controls = true; v.autoplay = true; v.playsInline = true;
+      media.appendChild(v);
+    } else if (videoId) {
       const iframe = document.createElement('iframe');
       iframe.className = 'lb-video';
       // YouTube private videos: use nocookie embed
