@@ -233,12 +233,16 @@
     .grid-item video {
       width: 100%;
       display: block;
-      aspect-ratio: 2/3;
       object-fit: cover;
       opacity: .72;
       transition: opacity .5s ease, transform .7s ease;
     }
-    .grid-item:hover video { opacity: 1; transform: scale(1.04); }
+    .grid-item:hover video,
+    .grid-item video.playing { opacity: 1; }
+    .grid-item:hover video { transform: scale(1.04); }
+    .grid-item.tall video { aspect-ratio: 2/3; }
+    .grid-item.wide video { aspect-ratio: 16/9; }
+    .grid-item.square video { aspect-ratio: 1; }
     .lb-mp4 {
       width: 100%;
       display: block;
@@ -498,7 +502,7 @@
        data-cat-label="KINETIC SCULPTURE / SCIENTIFIC"
        data-year="2023"
        data-desc="Moving sculpture exhibited as part of the Scientific Arts Lab, University of Galway. Subject of a co-authored scientific paper. Presented at the 2023 International Conference on Art and Health, MAAT Lisbon. Featured in RTÉ media coverage.">
-    <video src="images/oscillation-loop.mp4" poster="images/oscillation-loop.jpg" autoplay muted loop playsinline aria-label="Oscillation — the cassette sculpture with a dandelion drawing itself on the screen behind"></video>
+    <video src="images/oscillation-loop.mp4" poster="images/oscillation-loop.jpg" muted loop playsinline preload="metadata" aria-label="Oscillation — the cassette sculpture with a dandelion drawing itself on the screen behind"></video>
     <div class="grid-overlay">
       <div class="overlay-cat">KINETIC SCULPTURE</div>
       <div class="overlay-title">Oscillation</div>
@@ -512,7 +516,7 @@
        data-year="Ongoing"
        data-mp4="images/vj-tent-reel.mp4"
        data-desc="Audioreactive visuals for live performance contexts. Real-time synthesis responding to audio input — particle systems, generative geometry, and point cloud manipulation driven by frequency analysis.">
-    <video src="images/vj-tent-loop.mp4" poster="images/vj-tent-loop.jpg" autoplay muted loop playsinline aria-label="Live visuals projected across a festival tent roof above the crowd"></video>
+    <video src="images/vj-tent-loop.mp4" poster="images/vj-tent-loop.jpg" muted loop playsinline preload="metadata" aria-label="Live visuals projected across a festival tent roof above the crowd"></video>
     <div class="grid-overlay">
       <div class="overlay-cat">AV / LIVE PERFORMANCE</div>
       <div class="overlay-title">Audioreactive VJ sets</div>
@@ -551,7 +555,7 @@
        data-cat-label="AV / RESEARCH"
        data-year="2024–2025"
        data-desc="Ongoing exploration of point cloud rendering as an artistic medium. LiDAR scanning of natural subjects — trees, landscapes, organisms — processed and rendered with bloom, particle systems, and real-time manipulation.">
-    <img src="images/point-cloud-red.jpg" alt="Red-rendered LiDAR point cloud of a tree with survey markers" loading="lazy">
+    <video src="images/point-cloud-loop.mp4" poster="images/point-cloud-red.jpg" muted loop playsinline preload="metadata" aria-label="Point clouds of trees: a red scanned ash with survey markers and a lit woodland"></video>
     <div class="grid-overlay">
       <div class="overlay-cat">AV / RESEARCH</div>
       <div class="overlay-title">Point cloud studies</div>
@@ -635,24 +639,30 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 })();
 
 // ── TILE VIDEOS: only the tile in focus moves ──
-// Mouse: the tile under the cursor plays. Touch: the tile most in view plays.
+// Mouse: the tile under the cursor plays; with no tile under it, the first
+// video tile (Funeral for Ashes) plays. Touch: the tile most in view plays.
 (() => {
   const vids = [...document.querySelectorAll('.grid-item video')];
   if (!vids.length) return;
-  const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+  const only = target => vids.forEach(v => {
+    if (v === target) { const p = v.play(); if (p) p.catch(() => {}); v.classList.add('playing'); }
+    else { v.pause(); v.classList.remove('playing'); }
+  });
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    vids.forEach(v => {
-      const it = v.closest('.grid-item');
-      it.addEventListener('mouseenter', () => play(v));
-      it.addEventListener('mouseleave', () => v.pause());
+    const home = vids[0];
+    document.querySelectorAll('.grid-item').forEach(it => {
+      const v = it.querySelector('video');
+      it.addEventListener('mouseenter', () => only(v || null));
+      it.addEventListener('mouseleave', () => only(home));
     });
+    only(home);
   } else {
     const seen = new Map();
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => seen.set(e.target, e.intersectionRatio));
       let best = null, top = 0.6;
       seen.forEach((r, v) => { if (r > top) { best = v; top = r; } });
-      vids.forEach(v => (v === best ? play(v) : v.pause()));
+      only(best);
     }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 0.9, 1] });
     vids.forEach(v => io.observe(v));
   }
