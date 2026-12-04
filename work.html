@@ -465,14 +465,14 @@
   <button class="filter-btn" data-filter="av">AV / VJing</button>
 </div>
 
-<section class="feature" id="hand-instrument" aria-label="Motion Music">
+<section class="feature" id="hand-instrument" aria-label="Motion Instrument">
   <video src="images/hand-instrument.mp4" poster="images/hand-instrument.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="feature-ui">
     <button class="feature-play" id="feature-play">PLAY <span class="arrow">→</span></button>
     <div class="feature-line">Play it with your hands. Uses your camera.</div>
     <div class="feature-label">
       <div class="overlay-cat">INTERACTIVE INSTRUMENT</div>
-      <div class="overlay-title">Motion Music</div>
+      <div class="overlay-title">Motion Instrument</div>
       <div class="overlay-year">2026</div>
     </div>
   </div>
@@ -619,7 +619,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     const f = document.createElement('iframe');
     f.src = 'instrument/?embed';
     f.allow = 'camera; autoplay; fullscreen';
-    f.title = 'Motion Music';
+    f.title = 'Motion Instrument';
     panel.appendChild(f);
     panel.dataset.live = '';
     loop.pause();
