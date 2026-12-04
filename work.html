@@ -280,10 +280,12 @@
       flex-direction: column;
       justify-content: flex-end;
       padding: 22px 20px;
-      opacity: 0;
-      transition: opacity .35s ease;
+      transition: background .35s ease;
     }
-    .grid-item:hover .grid-overlay { opacity: 1; }
+    /* Titles always show (phones have no hover); hover deepens the shade. */
+    .grid-item:hover .grid-overlay {
+      background: linear-gradient(to top, rgba(8,8,8,.92) 0%, rgba(8,8,8,.3) 50%, rgba(8,8,8,0) 80%);
+    }
 
     .overlay-cat {
       font-family: var(--sans);
@@ -463,14 +465,14 @@
   <button class="filter-btn" data-filter="av">AV / VJing</button>
 </div>
 
-<section class="feature" id="hand-instrument" aria-label="Hand Instrument">
+<section class="feature" id="hand-instrument" aria-label="Motion Music">
   <video src="images/hand-instrument.mp4" poster="images/hand-instrument.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="feature-ui">
     <button class="feature-play" id="feature-play">PLAY <span class="arrow">→</span></button>
     <div class="feature-line">Play it with your hands. Uses your camera.</div>
     <div class="feature-label">
       <div class="overlay-cat">INTERACTIVE INSTRUMENT</div>
-      <div class="overlay-title">Hand Instrument</div>
+      <div class="overlay-title">Motion Music</div>
       <div class="overlay-year">2026</div>
     </div>
   </div>
@@ -617,7 +619,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     const f = document.createElement('iframe');
     f.src = 'instrument/?embed';
     f.allow = 'camera; autoplay; fullscreen';
-    f.title = 'Hand Instrument';
+    f.title = 'Motion Music';
     panel.appendChild(f);
     panel.dataset.live = '';
     loop.pause();
