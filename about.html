@@ -40,6 +40,11 @@
       gap: 28px;
       pointer-events: all;
     }
+    @media (max-width: 560px) {
+      .nav { flex-wrap: wrap; row-gap: 12px; padding: 16px 20px 22px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 0; }
+      .nav-links a { letter-spacing: .08em; }
+    }
     .nav-links a {
       font-family: var(--sans);
       font-size: 11px;
@@ -190,6 +195,7 @@
     <a href="work.html">Work</a>
     <a href="instrument/">Play</a>
     <a href="about.html" class="active">About</a>
+    <a href="events.html">Events</a>
     <a href="contact.html">Contact</a>
   </div>
 </nav>
