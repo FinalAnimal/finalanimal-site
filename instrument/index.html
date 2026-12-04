@@ -36,6 +36,15 @@
   </div>
   <button id="info" aria-pressed="false" title="Timing">i</button>
   <a id="exit" href="../index.html" title="Back to finalanimal.com">✕</a>
+<script>
+  // ✕ returns to the page you came from on this site (e.g. Work), else the homepage.
+  (() => {
+    const r = document.referrer;
+    if (r && r.startsWith(location.origin) && !r.includes('/instrument')) {
+      document.getElementById('exit').href = r;
+    }
+  })();
+</script>
 </div>
 <pre id="stats" hidden></pre>
 

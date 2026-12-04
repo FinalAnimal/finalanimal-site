@@ -611,8 +611,9 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   const full = document.getElementById('feature-full');
   if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) full.style.display = 'none';
   document.getElementById('feature-play').addEventListener('click', () => {
-    // A phone screen is too small for the panel: give it the whole page.
-    if (phone) { location.href = 'instrument/'; return; }
+    // The instrument gets its own page on every device: the address changes,
+    // Back returns here, and its ✕ comes back to this page.
+    location.href = 'instrument/'; return;
     const f = document.createElement('iframe');
     f.src = 'instrument/?embed';
     f.allow = 'camera; autoplay; fullscreen';
