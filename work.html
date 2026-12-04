@@ -484,7 +484,7 @@
        data-year="2025–2026"
        data-desc="EU-funded immersive installation. 20m square room of projected point clouds — dying ash trees scanned and rendered as light. Headline commission, Galway International Arts Festival. 14,000+ attendees."
        data-mp4="images/funeral-for-ashes-reel.mp4">
-    <video src="images/funeral-for-ashes-loop.mp4" poster="images/funeral-for-ashes-loop.jpg" autoplay muted loop playsinline aria-label="Visitors moving through the projected forest rooms of Funeral for Ashes"></video>
+    <video src="images/funeral-for-ashes-loop.mp4" poster="images/funeral-for-ashes-loop.jpg" muted loop playsinline preload="metadata" aria-label="Three dancers moving through the projected rooms of Funeral for Ashes"></video>
     <div class="grid-overlay">
       <div class="overlay-cat">GALLERY INSTALLATION</div>
       <div class="overlay-title">Funeral for Ashes</div>
@@ -525,7 +525,7 @@
        data-cat-label="AV / LIVE PERFORMANCE"
        data-year="2024"
        data-desc="Live audiovisual performance centred on SYNAESTHESIA, an event series where sound and image are synthesised together on stage with no separation between musician and visual artist. At its heart is a custom laser harp, designed and engineered from the ground up: interrupting its beams plays audio and drives the live visuals simultaneously, combining laser sensing with MIDI output and real-time visual synthesis.">
-    <img src="images/synaesthesia-harp.jpg" alt="The laser harp glowing through blue haze during a live performance" loading="lazy">
+    <video src="images/synaesthesia-harp-loop.mp4" poster="images/synaesthesia-harp.jpg" muted loop playsinline preload="metadata" aria-label="The laser harp being played through blue haze during a live performance"></video>
     <div class="grid-overlay">
       <div class="overlay-cat">AV / LIVE PERFORMANCE</div>
       <div class="overlay-title">Live performance</div>
@@ -632,6 +632,30 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   document.addEventListener('fullscreenchange', () => {
     full.textContent = document.fullscreenElement ? 'EXIT FULL SCREEN' : 'FULL SCREEN';
   });
+})();
+
+// ── TILE VIDEOS: only the tile in focus moves ──
+// Mouse: the tile under the cursor plays. Touch: the tile most in view plays.
+(() => {
+  const vids = [...document.querySelectorAll('.grid-item video')];
+  if (!vids.length) return;
+  const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    vids.forEach(v => {
+      const it = v.closest('.grid-item');
+      it.addEventListener('mouseenter', () => play(v));
+      it.addEventListener('mouseleave', () => v.pause());
+    });
+  } else {
+    const seen = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => seen.set(e.target, e.intersectionRatio));
+      let best = null, top = 0.6;
+      seen.forEach((r, v) => { if (r > top) { best = v; top = r; } });
+      vids.forEach(v => (v === best ? play(v) : v.pause()));
+    }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 0.9, 1] });
+    vids.forEach(v => io.observe(v));
+  }
 })();
 
 // ── LIGHTBOX ──
