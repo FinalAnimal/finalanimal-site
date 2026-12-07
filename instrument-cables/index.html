@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#080808">
+<meta name="robots" content="noindex">
+<title>Motion Instrument (cables.gl) — Final Animal</title>
+<meta name="description" content="The Motion Instrument rebuilt as a cables.gl patch: play melody and chords with your hands in front of the camera.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter/Cormorant for the page, Noto Sans for the text drawn inside the patch -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500;600&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
+<link rel="stylesheet" href="../instrument/style.css">
+<style>
+  /* the patch draws in the camera's own shape, as large as fits, centred */
+  #stage { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100vw; height: 100vh; }
+  #stage canvas { display: block; width: 100%; height: 100%; outline: 0; touch-action: none; }
+  #start { background: var(--bg); }
+  #start .seg { margin-bottom: 4px; }
+  /* how to play: on the start screen, and under the picture on phones */
+  .howto { list-style: none; margin: 4px 0; padding: 0; max-width: 30em; text-align: left; display: grid; gap: 6px; font-size: 15px; }
+  .howto li { padding-left: 16px; position: relative; }
+  .howto li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--fg)); }
+  #howto { position: fixed; left: 50%; transform: translateX(-50%); width: min(30em, calc(100vw - 32px)); font-size: 14px; color: var(--fg); }
+  #howto[hidden], #fps[hidden] { display: none; }
+  #fps { position: fixed; left: 8px; bottom: 8px; margin: 0; font: 12px/1.4 ui-monospace, monospace; color: var(--dim); white-space: pre; z-index: 5; }
+</style>
+</head>
+<body>
+
+<div id="stage"><canvas id="glcanvas" tabindex="1"></canvas></div>
+
+<div id="bar" hidden>
+  <div class="seg" role="group" aria-label="Hands">
+    <button data-mode="one">One hand</button>
+    <button data-mode="two">Two hands</button>
+  </div>
+  <a id="exit" href="../index.html" title="Back to finalanimal.com">✕</a>
+</div>
+
+<ul id="howto" class="howto" hidden></ul>
+<pre id="fps" hidden></pre>
+
+<a id="home" href="../index.html">FINAL ANIMAL</a>
+
+<main id="start">
+  <div class="seg" role="group" aria-label="Hands">
+    <button data-mode="one">One hand</button>
+    <button data-mode="two">Two hands</button>
+  </div>
+  <ul id="howto-start" class="howto"></ul>
+  <button id="go">Play <span class="arrow">→</span></button>
+  <p id="status" role="status">Allow the camera, then raise your hands.</p>
+</main>
+
+<script src="js/cables.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/cgl.js"></script>
+<script src="js/webaudio.js"></script>
+<script src="js/interactionneededbutton.js"></script>
+<script src="js/cgl_copytexture.js"></script>
+<script src="js/vargetset.js"></script>
+<script>
+// The patch (js/hand-instrument.json) is exported from cables.gl unchanged.
+// This page only does what a patch can't: the start tap (phones start sound
+// only after one), the front camera at the right size, the One/Two hands
+// choice, and fitting the picture to the screen.
+(() => {
+  const $ = id => document.getElementById(id);
+  const isPhone = /[?&]phone=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700);
+  const CAM = isPhone ? { w: 640, h: 480, fps: 30 } : { w: 960, h: 540, fps: 60 };
+  const KEY = 'cables.hands.mode';
+  let mode = localStorage.getItem(KEY) || (isPhone ? 'one' : 'two');
+  let patch = null, jsLoaded = false;
+  document.addEventListener('CABLES.jsLoaded', () => { jsLoaded = true; });
+
+  const COLORS = { melody: '#ffb454', chord: '#5ad1e6' };
+  const HOWTO = {
+    two: [
+      ['melody', 'Right hand plays the tune. Raise it for higher notes, close it to go quiet.'],
+      ['melody', 'Push it toward the camera to brighten the sound.'],
+      ['chord', 'Left hand picks the chord by its height. Open it to swell them in, close it to fade.'],
+      ['chord', 'Bring the left hand closer to the camera for more reverb.'],
+    ],
+    one: [
+      ['melody', 'Your hand plays the tune. Raise it for higher notes, close it to go quiet.'],
+      ['melody', 'Push it toward the camera to brighten the sound.'],
+      ['chord', 'Chords follow the tune on their own.'],
+    ],
+  };
+  const fillHowto = list => list.replaceChildren(...HOWTO[mode].map(([c, text]) => {
+    const li = document.createElement('li'); li.style.setProperty('--c', COLORS[c]); li.textContent = text; return li;
+  }));
+
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    if (patch) patch.setVariable('one hand', m === 'one' ? 1 : 0);
+    fillHowto($('howto-start')); fillHowto($('howto'));
+    if (cam) layout();
+  }
+
+  const status = (text, error) => { $('status').textContent = text; $('status').classList.toggle('error', !!error); };
+
+  // fit the stage to the camera's shape, as big as the window allows. On a
+  // small picture (phones) the patch's own text would shrink with it, so the
+  // how-to lines move into the page under the picture and the labels the
+  // patch draws are scaled up.
+  let cam = null, baseScale = null, lastSmall = null, lastUp = null;
+  // node ids in js/hand-instrument.json (the export drops node titles)
+  const OPS = {
+    howto: 'sm3hb0lb8',                                         // Sequence "how to play"
+    hint: 'xof3faoi8',
+    labels: ['p6vb0po0e', 'vdq1tb45g', 'dmq15et4x',             // D3 D4 D5
+      '48iwqvl2p', '7iddg8sah', 'vzzcnwqg9', 'yutu8dfj6',       // Dm B♭ F C
+      '5uakfuric', '6sz75fn9x', 'syzax7snw', 'y4x8dif8r',       // current chord, current note, reverb, brightness
+      'xof3faoi8'],
+    small: ['xof3faoi8', 'p6vb0po0e', 'vdq1tb45g', 'dmq15et4x', '6sz75fn9x'],
+  };
+  const byId = id => patch.ops.find(o => o.id === id);
+  function layout() {
+    const camW = cam.getPortByName('Size Width').get(), camH = cam.getPortByName('Size Height').get();
+    if (!camW || !camH) return;
+    const ar = camW / camH, vw = innerWidth, vh = innerHeight;
+    const w = Math.min(vw, vh * ar), h = w / ar;
+    const W = Math.round(w) + 'px', H = Math.round(h) + 'px', st = $('stage').style;
+    if (st.width !== W || st.height !== H) {
+      st.width = W; st.height = H;
+      dispatchEvent(new Event('resize'));          // cables resizes its canvas on window resize
+    }
+    const small = h < 520;
+    if (small !== lastSmall) {
+      lastSmall = small;
+      const howtoOp = byId(OPS.howto);
+      if (howtoOp) howtoOp.enabled = !small;
+    }
+    const below = (vh - h) / 2;                    // free space under the picture
+    $('howto').hidden = !small || below < 24 + $('howto').offsetHeight;
+    $('howto').style.bottom = Math.max(12, (below - $('howto').offsetHeight) / 2) + 'px';
+    if (!baseScale) baseScale = new Map(OPS.labels.map(byId).filter(Boolean).map(o => [o, o.getPortByName('Scale').get()]));
+    const up = Math.min(1.8, Math.max(1, 540 / h));
+    if (up === lastUp) return;
+    lastUp = up;
+    // the hint and the ladder's names (D3-D5 and the note you're on, beside
+    // the rail at the right edge) only grow a little, or they run off the picture
+    for (const [o, base] of baseScale) o.getPortByName('Scale').set(base * (OPS.small.includes(o.id) ? Math.min(up, 1.3) : up));
+  }
+  setInterval(() => { if (cam) layout(); }, 500);
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  setMode(mode);
+  addEventListener('resize', () => { if (cam) layout(); });
+
+  // ?stats=1: frame rate and camera size, for checking on a phone
+  if (/[?&]stats=1/.test(location.search)) {
+    $('fps').hidden = false;
+    let n = 0, t0 = performance.now();
+    (function tick() {
+      n++; const t = performance.now();
+      if (t - t0 > 1000) {
+        const c = cam ? cam.getPortByName('Size Width').get() + '×' + cam.getPortByName('Size Height').get() : '-';
+        $('fps').textContent = (n * 1000 / (t - t0)).toFixed(0) + ' fps  camera ' + c + '  ' + (window.audioContext ? window.audioContext.state : '');
+        n = 0; t0 = t;
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  const waitFor = (test, ms) => new Promise(res => { const t0 = performance.now(); (function poll() { if (test() || performance.now() - t0 > ms) res(); else setTimeout(poll, 50); })(); });
+
+  $('go').addEventListener('click', async () => {
+    $('go').disabled = true;
+    status('Starting the camera…');
+
+    // sound: make the audio context inside the tap, so phones let it play
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !window.audioContext) {
+      window.audioContext = new AC();
+      const b = window.audioContext.createBufferSource();
+      b.buffer = window.audioContext.createBuffer(1, 1, 22050);
+      b.connect(window.audioContext.destination); b.start(0);
+    }
+    if (window.audioContext) window.audioContext.resume();
+
+    // camera: ask once for the front camera, so the patch's webcam node
+    // knows its name (on phones the first camera is often the back one)
+    let label = '';
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: {
+        facingMode: 'user', width: { ideal: CAM.w }, height: { ideal: CAM.h }, frameRate: { ideal: CAM.fps } } });
+      label = stream.getVideoTracks()[0].label || '';
+      stream.getTracks().forEach(t => t.stop());
+    } catch (e) {
+      status(e && e.name === 'NotAllowedError' ? 'The camera is blocked. Allow it for this page and tap Play again.' : 'No camera found.', true);
+      $('go').disabled = false;
+      return;
+    }
+
+    status('Loading…');
+    await Promise.race([document.fonts.load('32px "Noto Sans"'), new Promise(r => setTimeout(r, 2500))]);
+    await waitFor(() => jsLoaded || window.CABLES && CABLES.Patch, 10000);
+
+    patch = CABLES.patch = new CABLES.Patch({
+      patchFile: 'js/hand-instrument.json',
+      prefixAssetPath: 'assets/',
+      assetPath: 'assets/',
+      jsPath: 'js/',
+      glCanvasId: 'glcanvas',
+      glCanvasResizeToParent: true,
+      onError: (id, msg) => console.warn('cables', id, msg),
+      onPatchLoaded: p => {
+        p.setVariable('one hand', mode === 'one' ? 1 : 0);
+        cam = p.ops.find(o => o.objName.includes('WebcamTexture'));
+        if (cam) {
+          cam.getPortByName('Requested Width').set(CAM.w);
+          cam.getPortByName('Requested Height').set(CAM.h);
+          if (label) cam.getPortByName('Webcam Input').set(label);
+        }
+        if (p.cgl) p.cgl.pixelDensity = Math.min(devicePixelRatio || 1, 2);
+      },
+      canvas: { alpha: false },
+    });
+    $('start').hidden = true;
+    $('bar').hidden = false;
+    fillHowto($('howto'));
+  });
+
+  $('glcanvas').addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+})();
+</script>
+</body>
+</html>
