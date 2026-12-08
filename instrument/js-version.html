@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Motion Instrument | Final Animal</title>
+<meta name="description" content="A webcam instrument by Conor Maloney (Final Animal). Play melody and chords with your hands in front of the camera, right in the browser.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://finalanimal.com/instrument/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Final Animal">
+<meta property="og:title" content="Motion Instrument | Final Animal">
+<meta property="og:description" content="A webcam instrument by Conor Maloney (Final Animal). Play melody and chords with your hands in front of the camera, right in the browser.">
+<meta property="og:url" content="https://finalanimal.com/instrument/">
+<meta property="og:image" content="https://finalanimal.com/images/hand-instrument.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Hands playing Motion Instrument in front of a webcam">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="view"></canvas>
+
+<div id="bar" hidden>
+  <div class="seg" role="group" aria-label="Hands">
+    <button data-mode="one">One hand</button>
+    <button data-mode="two">Two hands</button>
+  </div>
+  <button id="info" aria-pressed="false" title="Timing">i</button>
+  <a id="exit" href="../index.html" title="Back to finalanimal.com">✕</a>
+<script>
+  // ✕ returns to the page you came from on this site (e.g. Work), else the homepage.
+  (() => {
+    const r = document.referrer;
+    if (r && r.startsWith(location.origin) && !r.includes('/instrument')) {
+      document.getElementById('exit').href = r;
+    }
+    // Esc leaves too (when not running inside another page).
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.fullscreenElement && !location.search.includes('embed')) location.href = document.getElementById('exit').href;
+    });
+  })();
+</script>
+</div>
+<pre id="stats" hidden></pre>
+
+<a id="home" href="../index.html">FINAL ANIMAL</a>
+
+<main id="start">
+  <button id="go">Play <span class="arrow">→</span></button>
+  <p id="status" role="status">Allow the camera, then raise your hands.</p>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
