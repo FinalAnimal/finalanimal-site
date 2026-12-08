@@ -276,7 +276,7 @@ function frameRect() {
 const bandY = (r, h) => r.y + r.h * (HEIGHT_HIGH - h * (HEIGHT_HIGH - HEIGHT_LOW));
 
 function text(str, x, y, size, color, align = 'left', weight = 500) {
-  g.font = `${weight} ${size * dpr}px Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  g.font = `${weight} ${size * dpr}px "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
   g.textAlign = align;
   g.textBaseline = 'middle';
   g.fillStyle = color;
@@ -351,7 +351,7 @@ function meter(x, y, w, label, v, color) {
 
 // Centred text shrunk only if it wouldn't fit across the frame (phones).
 function fitText(str, x, y, size, maxW, color, weight) {
-  g.font = `${weight} ${size * dpr}px Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  g.font = `${weight} ${size * dpr}px "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
   const w = g.measureText(str).width;
   text(str, x, y, w > maxW ? size * maxW / w : size, color, 'center', weight);
 }

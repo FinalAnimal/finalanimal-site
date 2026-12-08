@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     body { min-height: 100vh; overflow-x: hidden; }
@@ -468,16 +468,17 @@
     }
     .footer-links a:hover { color: var(--accent); }
   
-    .banner{position:relative;height:82vh;min-height:460px;background:#080808 url("Assets/hero.jpg") center/cover no-repeat;display:flex;align-items:flex-end;padding:0 48px 56px}
+    .banner{position:relative;height:32vh;height:32svh;min-height:200px;background:#080808 url("Assets/hero.jpg") center/cover no-repeat;display:flex;align-items:flex-end;padding:0 48px 26px}
     .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.75) 0%,rgba(8,8,8,0) 22%,rgba(8,8,8,0) 55%,rgba(8,8,8,.85) 100%)}
     .banner-ui{position:relative;z-index:1}
     .banner-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
-    .banner-name{font-family:var(--display);font-weight:300;font-size:clamp(44px,7vw,88px);line-height:1}
-    .banner-cue{position:absolute;right:48px;bottom:56px;z-index:1;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent-dim)}
-    @media (max-width:560px){.banner{background-image:url("Assets/hero-phone.jpg");padding:0 20px 40px}.banner-cue{display:none}}
+    .banner-name{font-family:var(--display);font-weight:300;font-size:clamp(38px,5.5vw,72px);line-height:1}
+    .banner-cue{display:none;position:absolute;right:48px;bottom:26px;z-index:1;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent-dim)}
+    .mock .feature{aspect-ratio:auto;height:calc(100vh - 32vh - 3px);height:calc(100svh - 32svh - 3px);max-height:none;min-height:300px}
+    @media (max-width:560px){.banner{height:30svh;min-height:180px;padding:0 20px 18px}.mock .feature{height:calc(100svh - 30svh - 3px)}.banner-cue{display:none}}
   </style>
 </head>
-<body>
+<body class="mock">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">FINAL ANIMAL</a>
@@ -498,11 +499,6 @@
   <div class="banner-cue">WORK ↓</div>
 </header>
 
-<div class="filter-bar">
-  <button class="filter-btn active" data-filter="all">All</button>
-  <button class="filter-btn" data-filter="gallery">Gallery</button>
-  <button class="filter-btn" data-filter="av">AV / VJing</button>
-</div>
 
 <section class="feature" id="hand-instrument" aria-label="Motion Instrument">
   <video src="images/hand-instrument.mp4" poster="images/hand-instrument.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -520,6 +516,12 @@
     <button id="feature-close">CLOSE</button>
   </div>
 </section>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="gallery">Gallery</button>
+  <button class="filter-btn" data-filter="av">AV / VJing</button>
+</div>
 
 <div class="grid-wrap" id="grid">
 

@@ -10,8 +10,8 @@
   --text-faint: #5b574f;
   --border:     rgba(242,239,231,.12);
   --border-hover: rgba(242,239,231,.32);
-  --display:    'Cormorant Garamond', Georgia, serif;
-  --sans:       'Inter', Arial, sans-serif;
+  --display:    'Schibsted Grotesk', Arial, sans-serif;
+  --sans:       'Schibsted Grotesk', Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,3 +33,7 @@ a { color: inherit; text-decoration: none; }
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--accent-dim); border-radius: 2px; }
+
+/* Schibsted Grotesk has no 300 weight: headings get real weight instead */
+body h1, body .hero-name, body .page-title, body .overlay-title, body .banner-name { font-weight: 600; letter-spacing: -.01em; }
+body .entry-title, body .lede { font-weight: 500; }

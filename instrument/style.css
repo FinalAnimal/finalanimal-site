@@ -7,8 +7,8 @@
   --melody: #ffb454;
   --chord: #5ad1e6;
   --line: rgba(242, 239, 231, 0.16);
-  --display: "Cormorant Garamond", Georgia, serif;
-  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Schibsted Grotesk", Arial, sans-serif;
+  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
 }
 
@@ -142,8 +142,7 @@ button {
   border-radius: 50%;
   background: rgba(8, 8, 8, 0.7);
   border: 1px solid var(--line);
-  font-style: italic;
-  font-family: Georgia, serif;
+  font-family: var(--sans);
 }
 #exit { font-size: 13px; color: var(--dim); }
 #exit:hover { color: var(--fg); }

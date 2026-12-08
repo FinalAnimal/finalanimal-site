@@ -113,7 +113,7 @@ near-black:
   --bg          #080808    near-black
 
 Fonts via Google Fonts (already linked):
-  Cormorant Garamond: display/headings
+  Schibsted Grotesk: everything (replaced Cormorant Garamond + Inter, Dec 2026)
   Inter: labels, nav, small caps details
 
 ## Background video (homepage)
