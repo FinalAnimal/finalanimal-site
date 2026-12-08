@@ -468,16 +468,12 @@
     }
     .footer-links a:hover { color: var(--accent); }
   
-    .banner{position:relative;height:32vh;height:32svh;min-height:200px;background:#080808 url("Assets/hero.jpg") center 45%/cover no-repeat;display:flex;align-items:flex-end;padding:0 48px 26px}
-    .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.88) 0%,rgba(8,8,8,.35) 30%,rgba(8,8,8,.35) 45%,rgba(8,8,8,.92) 100%)}
-    .mock .nav-links a,.mock .nav-logo{color:var(--accent);text-shadow:0 1px 6px rgba(8,8,8,.9)}
-    .banner-eyebrow{text-shadow:0 1px 6px rgba(8,8,8,.95)}
-    .banner-ui{position:relative;z-index:1}
-    .banner-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
-    .banner-name{font-family:var(--display);font-weight:300;font-size:clamp(38px,5.5vw,72px);line-height:1}
-    .banner-cue{display:none;position:absolute;right:48px;bottom:26px;z-index:1;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent-dim)}
-    .mock .feature{aspect-ratio:auto;height:calc(100vh - 32vh - 3px);height:calc(100svh - 32svh - 3px);max-height:none;min-height:300px}
-    @media (max-width:560px){.banner{height:30svh;min-height:180px;padding:0 20px 18px}.mock .feature{height:calc(100svh - 30svh - 3px)}.banner-cue{display:none}}
+    .banner{position:relative;padding:104px 48px 26px;background:var(--bg)}
+    .banner-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent);margin-bottom:12px}
+    .banner-name{font-family:var(--display);font-size:clamp(38px,5.5vw,72px);line-height:1}
+    .mock .feature{aspect-ratio:auto;height:calc(100vh - var(--bh,230px));height:calc(100svh - var(--bh,230px));max-height:none;min-height:320px}
+    .mock .feature-play{font-size:13px;font-weight:600;padding:18px 54px;border:1px solid rgba(242,239,231,.6);background:rgba(8,8,8,.45)}
+    @media (max-width:560px){.banner{padding:118px 20px 18px}}
   </style>
 </head>
 <body class="mock">
@@ -498,7 +494,6 @@
     <div class="banner-eyebrow">AUDIOVISUAL ARTIST · GALWAY, IRELAND</div>
     <h1 class="banner-name">Conor Maloney</h1>
   </div>
-  <div class="banner-cue">WORK ↓</div>
 </header>
 
 
@@ -788,6 +783,9 @@ function closeLightboxBtn() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightboxBtn(); });
+</script>
+<script>
+(function(){var b=document.querySelector('.banner');function f(){document.documentElement.style.setProperty('--bh',(b.offsetHeight+3)+'px')}f();addEventListener('resize',f);})();
 </script>
 </body>
 </html>
