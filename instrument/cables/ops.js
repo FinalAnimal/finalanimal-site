@@ -11249,7 +11249,7 @@ const
     outLines2 = op.outArray("Hand 2 Lines");
 
 const BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.0.1";
-const MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const MODEL = (/(^|\.)finalanimal\.com$|\.pages\.dev$/.test(location.hostname) ? "/instrument/cables/hand_landmarker-f16-v1.task" : "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task");
 // skeleton as six strokes (thumb, four fingers, knuckles) for a thick-line
 // SplineMesh, which takes a list of strokes
 const BONES = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [0, 17, 18, 19, 20], [5, 9, 13, 17]];

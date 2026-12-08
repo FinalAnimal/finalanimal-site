@@ -4,104 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Conor Maloney | Final Animal</title>
-  <meta name="description" content="Conor Maloney is an audiovisual artist based in Galway, Ireland. Immersive installation, audioreactive performance and electronic instruments.">
+  <meta name="description" content="Conor Maloney is an audiovisual artist based in Galway, Ireland. Live visuals, installation and custom-built instruments. Play the Motion Instrument with your hands.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://finalanimal.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Final Animal">
   <meta property="og:title" content="Conor Maloney | Final Animal">
-  <meta property="og:description" content="Conor Maloney is an audiovisual artist based in Galway, Ireland. Immersive installation, audioreactive performance and electronic instruments.">
+  <meta property="og:description" content="Conor Maloney is an audiovisual artist based in Galway, Ireland. Live visuals, installation and custom-built instruments. Play the Motion Instrument with your hands.">
   <meta property="og:url" content="https://finalanimal.com/">
-  <meta property="og:image" content="https://finalanimal.com/og.jpg">
+  <meta property="og:image" content="https://finalanimal.com/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Conor Maloney's Oscillation sculpture on a table outdoors, in black and white">
+  <meta property="og:image:alt" content="Motion Instrument: hands playing notes and chords in front of a webcam, drawn as glowing outlines">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    body { background: #080808; overflow: hidden; height: 100vh; }
+    body { min-height: 100vh; overflow-x: hidden; }
 
-    .hero-image {
+    /* ── NAV ── */
+    .nav {
       position: fixed;
-      inset: 0;
-      z-index: 0;
-      background: #080808 url("Assets/hero.jpg") center / cover no-repeat;
-    }
-
-    /* Scrim, darkens only the bands the type sits in, so the image stays
-       bright through the middle. */
-    .hero-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      background: linear-gradient(to bottom, rgba(8,8,8,.95) 0%, rgba(8,8,8,0) 100%);
       pointer-events: none;
-      background: linear-gradient(to bottom,
-        rgba(8,8,8,.88) 0%,
-        rgba(8,8,8,.55) 12%,
-        rgba(8,8,8,.10) 26%,
-        rgba(8,8,8,.14) 55%,
-        rgba(8,8,8,.78) 100%);
     }
 
-    .hero-ui {
-      position: fixed;
+    .nav-logo {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--accent-dim);
+      pointer-events: all;
+      transition: color .3s;
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      pointer-events: all;
+    }
+    @media (max-width: 560px) {
+      .nav { flex-wrap: wrap; row-gap: 12px; padding: 16px 20px 22px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 0; }
+      .nav-links a { letter-spacing: .08em; }
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--accent-dim);
+      transition: color .3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(8,8,8,.96);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 52px;
+      padding-top: 64px;
+    }
+
+    @media (max-width: 560px) {
+      .filter-bar { padding-top: 92px; height: 80px; padding-left: 4px; padding-right: 4px; }
+    }
+
+    .filter-btn {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: var(--accent-dim);
+      padding: 6px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 1.5px solid transparent;
+      transition: color .25s, border-color .25s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover { color: var(--text-dim); }
+    .filter-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+
+    /* ── HAND INSTRUMENT PANEL ── live, full width, above the grid */
+    .feature {
+      position: relative;
+      margin: 3px 3px 0;
+      aspect-ratio: 16/9;
+      max-height: calc(100vh - 122px);
+      width: calc(100% - 6px);
+      overflow: hidden;
+      background: #000;
+    }
+    .feature video, .feature iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+      display: block;
+    }
+    .feature video { opacity: .55; transition: opacity .5s ease; }
+    .feature:hover video { opacity: .75; }
+    .feature-ui {
+      position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 64px 56px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .hero-eyebrow, .hero-sub, .hero-links a, .hero-nav .logo { text-shadow: 0 1px 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
-
-    .hero-eyebrow {
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: .16em;
-      color: var(--accent);
-      text-shadow: 0 1px 3px rgba(8,8,8,.9), 0 0 14px rgba(8,8,8,.7);
-      margin-bottom: 16px;
-      opacity: 0;
-      animation: fadeUp .8s ease .4s forwards;
-    }
-
-    .hero-name {
-      font-family: var(--display);
-      font-size: clamp(52px, 7vw, 88px);
-      font-weight: 300;
-      color: var(--text);
-      line-height: 1.0;
-      letter-spacing: .02em;
-      margin-bottom: 8px;
-      opacity: 0;
-      animation: fadeUp .9s ease .7s forwards;
-    }
-
-    .hero-sub {
-      font-family: var(--sans);
-      font-size: 12px;
-      letter-spacing: .14em;
-      color: var(--accent-dim);
-      text-shadow: 0 1px 3px rgba(8,8,8,.9), 0 0 14px rgba(8,8,8,.7);
-      margin-bottom: 40px;
-      opacity: 0;
-      animation: fadeUp .8s ease 1.0s forwards;
-    }
-
-    .enter-btn {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 20px;
+      background:
+        radial-gradient(ellipse 34% 30% at 50% 50%, rgba(8,8,8,.72) 0%, rgba(8,8,8,0) 100%),
+        linear-gradient(to top, rgba(8,8,8,.92) 0%, rgba(8,8,8,.35) 26%, rgba(8,8,8,0) 50%);
+    }
+    .feature-play {
+      display: inline-flex;
+      align-items: center;
       gap: 14px;
       font-family: var(--sans);
       font-size: 11px;
@@ -110,123 +147,339 @@
       color: var(--text);
       border: 0.5px solid rgba(242,239,231,.38);
       padding: 15px 42px;
-      /* Sits mid-screen where the scrim is thinnest, carries its own backdrop
-         so the label holds up against the image's brightest areas. */
       background: rgba(8,8,8,.30);
       backdrop-filter: blur(8px);
       cursor: pointer;
-      text-decoration: none;
-      transition: border-color .4s, color .4s, letter-spacing .4s, background .4s;
-      pointer-events: all;
-      opacity: 0;
-      animation: fadeButton .8s ease 1.4s forwards;
-      width: fit-content;
+      transition: border-color .4s, letter-spacing .4s, background .4s;
     }
-
-    .enter-btn:hover {
+    .feature-play:hover {
       border-color: var(--accent);
-      color: var(--text);
       background: linear-gradient(rgba(242,239,231,.10), rgba(242,239,231,.10)), rgba(8,8,8,.30);
       letter-spacing: .28em;
     }
-
-    .enter-btn .arrow {
-      transition: transform .4s;
-      opacity: .5;
+    .feature-play .arrow { opacity: .5; transition: transform .4s, opacity .4s; }
+    .feature-play:hover .arrow { transform: translateX(4px); opacity: 1; }
+    .feature-line {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-dim);
+      text-shadow: 0 1px 3px rgba(8,8,8,.9);
     }
-
-    .enter-btn:hover .arrow {
-      transform: translateX(4px);
-      opacity: 1;
+    .feature-label {
+      position: absolute;
+      left: 20px;
+      bottom: 22px;
     }
-
-    .hero-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+    .feature-ctl {
+      position: absolute;
+      top: 12px;
+      left: 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 28px 64px;
-      pointer-events: none;
+      gap: 8px;
       z-index: 2;
     }
-
-    .logo {
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: .16em;
-      color: var(--accent-dim);
-      opacity: 0;
-      animation: fadeIn .8s ease .2s forwards;
-    }
-
-    .hero-links {
-      display: flex;
-      gap: 28px;
-      pointer-events: all;
-      opacity: 0;
-      animation: fadeIn .8s ease .2s forwards;
-    }
-
-    .hero-links a {
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: .14em;
-      color: var(--text-dim);
-      text-decoration: none;
-      transition: color .3s;
-    }
-
-    .hero-links a:hover { color: var(--accent); }
-
-    .scroll-hint {
-      position: fixed;
-      bottom: 56px;
-      right: 64px;
+    .feature-ctl button {
       font-family: var(--sans);
       font-size: 9px;
       letter-spacing: .14em;
-      color: rgba(139,135,125,.45);
-      writing-mode: vertical-rl;
-      opacity: 0;
-      animation: fadeIn 1s ease 2s forwards;
-      z-index: 2;
+      color: var(--accent-dim);
+      background: rgba(8,8,8,.7);
+      border: 0.5px solid var(--border);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: color .3s, border-color .3s;
     }
-
+    .feature-ctl button:hover { color: var(--accent); border-color: var(--border-hover); }
+    .feature[data-live] .feature-ui, .feature[data-live] video { display: none; }
+    .feature:not([data-live]) .feature-ctl { display: none; }
+    .feature:fullscreen { max-height: none; margin: 0; width: 100%; }
     @media (max-width: 640px) {
-      .hero-ui  { padding: 0 28px 44px; }
-      .hero-nav { padding: 16px 20px; flex-wrap: wrap; row-gap: 12px; }
-      .hero-links { width: 100%; justify-content: space-between; gap: 0; }
-      .hero-links a { letter-spacing: .08em; }
-      .hero-image { background-image: url("Assets/hero-phone.jpg"); }
-      .scroll-hint { right: 28px; bottom: 44px; }
+      .feature { aspect-ratio: 4/5; max-height: 72vh; }
+      .feature-label { left: 16px; bottom: 18px; }
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
+    /* ── GRID ── */
+    .grid-wrap {
+      padding: 3px;
+      columns: 3;
+      column-gap: 3px;
+    }
+
+    @media (max-width: 900px) { .grid-wrap { columns: 2; } }
+    @media (max-width: 560px) { .grid-wrap { columns: 1; } }
+
+    .grid-item {
+      break-inside: avoid;
+      margin-bottom: 3px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg3);
+      display: block;
+    }
+
+    .grid-item.hidden { display: none; }
+
+    .grid-item img {
+      width: 100%;
+      display: block;
+      aspect-ratio: auto;
+      object-fit: cover;
+      opacity: .72;
+      transition: opacity .5s ease, transform .7s ease;
+    }
+
+    .grid-item video {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      opacity: .72;
+      transition: opacity .5s ease, transform .7s ease;
+    }
+    .grid-item:hover video,
+    .grid-item video.playing { opacity: 1; }
+    .grid-item:hover video { transform: scale(1.04); }
+    .grid-item.tall video { aspect-ratio: 2/3; }
+    .grid-item.wide video { aspect-ratio: 16/9; }
+    .grid-item.square video { aspect-ratio: 1; }
+    .lb-mp4 {
+      width: 100%;
+      display: block;
+      max-height: 72vh;
+      background: #000;
+    }
+
+    .grid-item.tall img { aspect-ratio: 2/3; }
+    .grid-item.wide img { aspect-ratio: 16/9; }
+    .grid-item.square img { aspect-ratio: 1; }
+
+    /* placeholder when no img src */
+    .grid-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: .72;
+      transition: opacity .5s ease, transform .7s ease;
+    }
+    .grid-item.tall .grid-placeholder { aspect-ratio: 2/3; }
+    .grid-item.wide .grid-placeholder { aspect-ratio: 16/9; }
+    .grid-item.square .grid-placeholder { aspect-ratio: 1; }
+
+    .grid-item:hover img,
+    .grid-item:hover .grid-placeholder { opacity: 1; transform: scale(1.04); }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,.88) 0%, rgba(8,8,8,.18) 40%, rgba(8,8,8,0) 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 20px;
+      transition: background .35s ease;
+    }
+    /* Titles always show (phones have no hover); hover deepens the shade. */
+    .grid-item:hover .grid-overlay {
+      background: linear-gradient(to top, rgba(8,8,8,.92) 0%, rgba(8,8,8,.3) 50%, rgba(8,8,8,0) 80%);
+    }
+
+    .overlay-cat {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: .14em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .overlay-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .overlay-year {
+      font-family: var(--sans);
+      font-size: 9px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* ── STAGGER IN ── */
+    @keyframes gridIn {
+      from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes fadeButton {
-      from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)); }
-      to   { opacity: 1; transform: translate(-50%, -50%); }
+    .grid-item { animation: gridIn .55s ease both; }
+    .grid-item:nth-child(1)  { animation-delay: .04s }
+    .grid-item:nth-child(2)  { animation-delay: .08s }
+    .grid-item:nth-child(3)  { animation-delay: .12s }
+    .grid-item:nth-child(4)  { animation-delay: .16s }
+    .grid-item:nth-child(5)  { animation-delay: .20s }
+    .grid-item:nth-child(6)  { animation-delay: .24s }
+    .grid-item:nth-child(7)  { animation-delay: .28s }
+    .grid-item:nth-child(8)  { animation-delay: .32s }
+    .grid-item:nth-child(9)  { animation-delay: .36s }
+    .grid-item:nth-child(10) { animation-delay: .40s }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8,8,8,.96);
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      cursor: pointer;
+      /* Tall content must stay reachable on desktop. */
+      overflow-y: auto;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
+    .lightbox.open { display: flex; }
+
+    .lb-inner {
+      max-width: 900px;
+      width: 100%;
+      cursor: default;
+      animation: gridIn .4s ease;
+      /* Centres when shorter than the viewport, scrolls when taller. */
+      margin: auto;
     }
+
+    .lb-img-wrap {
+      width: 100%;
+      background: var(--bg3);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      width: 100%;
+      display: block;
+      /* Portrait shots otherwise push the title and summary off-screen. */
+      max-height: 72vh;
+      object-fit: contain;
+    }
+
+    .lb-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .lb-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+
+    .lb-title {
+      font-family: var(--display);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .lb-cat {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: .16em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .lb-desc {
+      font-family: var(--display);
+      font-size: clamp(19px, 1.1vw + 10px, 23px);
+      font-weight: 400;
+      color: #dcd8ce;
+      max-width: 680px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+    .lb-links {
+      margin-top: 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: .06em;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+    }
+    .lb-links:empty { display: none; }
+    .lb-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(216,212,200,.35);
+      padding-bottom: 2px;
+      transition: color .3s, border-color .3s;
+    }
+    .lb-links a:hover { color: var(--text); border-color: var(--text); }
+    .lb-links a::after { content: ' ↗'; opacity: .6; }
+
+    .lb-close {
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing: .12em;
+      color: var(--accent);
+      padding: 6px 0 6px 16px;
+      cursor: pointer;
+      transition: color .3s;
+      align-self: flex-start;
+    }
+    .lb-close:hover { color: var(--text); }
+
+    .lb-video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      margin-bottom: 24px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 0.5px solid var(--border);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3px;
+    }
+    .footer-copy {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: .12em;
+      color: var(--text-faint);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: .14em;
+      color: var(--accent-dim);
+      transition: color .3s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+  
+    .banner{position:relative;padding:104px 48px 26px;background:var(--bg)}
+    .banner-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--accent);margin-bottom:12px}
+    .banner-name{font-family:var(--display);font-size:clamp(38px,5.5vw,72px);line-height:1}
+    .mock .feature{aspect-ratio:auto;height:calc(100vh - var(--bh,230px));height:calc(100svh - var(--bh,230px));max-height:none;min-height:320px}
+    .mock .feature-play{font-size:13px;font-weight:600;padding:18px 54px;border:1px solid rgba(242,239,231,.6);background:rgba(8,8,8,.45)}
+    @media (max-width:560px){.banner{padding:118px 20px 18px}}
   </style>
 </head>
-<body>
+<body class="mock">
 
-<div class="hero-image" aria-hidden="true"></div>
-
-<div class="hero-scrim"></div>
-
-<nav class="hero-nav">
-  <div class="logo">FINAL ANIMAL</div>
-  <div class="hero-links">
+<nav class="nav">
+  <a href="index.html" class="nav-logo">FINAL ANIMAL</a>
+  <div class="nav-links">
     <a href="work.html">Work</a>
     <a href="instrument/">Play</a>
     <a href="about.html">About</a>
@@ -235,17 +488,319 @@
   </div>
 </nav>
 
-<div class="hero-ui">
-  <div class="hero-eyebrow">AUDIOVISUAL ARTIST · GALWAY, IRELAND</div>
-  <h1 class="hero-name">Conor<br>Maloney</h1>
-  <div class="hero-sub">FINAL ANIMAL</div>
-  <a href="work.html" class="enter-btn">
-    ENTER
-    <span class="arrow">→</span>
-  </a>
+<header class="banner">
+  <div class="banner-ui">
+    <div class="banner-eyebrow">AUDIOVISUAL ARTIST · GALWAY, IRELAND</div>
+    <h1 class="banner-name">Conor Maloney</h1>
+  </div>
+</header>
+
+
+<section class="feature" id="hand-instrument" aria-label="Motion Instrument">
+  <video poster="images/hand-instrument-wide.jpg" autoplay muted loop playsinline aria-hidden="true">
+    <source src="images/hand-instrument-phone.mp4" type="video/mp4" media="(max-width: 560px)">
+    <source src="images/hand-instrument.mp4" type="video/mp4">
+  </video>
+  <div class="feature-ui">
+    <button class="feature-play" id="feature-play">PLAY <span class="arrow">→</span></button>
+    <div class="feature-line">Play it with your hands. Uses your camera.</div>
+    <div class="feature-label">
+      <div class="overlay-cat">INTERACTIVE INSTRUMENT</div>
+      <div class="overlay-title">Motion Instrument</div>
+      <div class="overlay-year">2026</div>
+    </div>
+  </div>
+  <div class="feature-ctl">
+    <button id="feature-full">FULL SCREEN</button>
+    <button id="feature-close">CLOSE</button>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="gallery">Gallery</button>
+  <button class="filter-btn" data-filter="av">AV / VJing</button>
 </div>
 
-<div class="scroll-hint">finalanimal.com</div>
+<div class="grid-wrap" id="grid">
 
+  <div class="grid-item tall" data-cat="gallery"
+       data-title="Funeral for Ashes"
+       data-links='[{"t": "Galway International Arts Festival", "u": "https://www.giaf.ie/tours/funeral-for-ashes"}, {"t": "The Irish Times", "u": "https://www.irishtimes.com/culture/art/2025/07/05/an-irish-industrial-folly-spawns-a-new-generation-of-cutting-edge-creativity"}, {"t": "Irish Arts Review", "u": "https://www.irishartsreview.com/events/galway-visual-highlights/"}]'
+       data-cat-label="GALLERY INSTALLATION"
+       data-year="2025–2026"
+       data-desc="EU-funded immersive installation. 3D scans of dying ash trees projected across a 20 m square room. Headline commission, Galway International Arts Festival. 14,000+ attendees."
+       data-mp4="images/funeral-for-ashes-film.mp4">
+    <video poster="images/funeral-for-ashes-loop.jpg" muted loop playsinline preload="metadata" aria-label="Three dancers moving through the projected rooms of Funeral for Ashes">
+      <source src="images/funeral-for-ashes-loop-sm.mp4" type="video/mp4" media="(max-width: 560px)">
+      <source src="images/funeral-for-ashes-loop.mp4" type="video/mp4">
+    </video>
+    <div class="grid-overlay">
+      <div class="overlay-cat">GALLERY INSTALLATION</div>
+      <div class="overlay-title">Funeral for Ashes</div>
+      <div class="overlay-year">2025–2026</div>
+    </div>
+  </div>
+
+  <div class="grid-item tall" data-cat="gallery"
+       data-title="Oscillation"
+       data-links='[{"t": "RTÉ Brainstorm", "u": "https://www.rte.ie/brainstorm/2023/0905/1403452-how-mental-illness-affects-thinking-as-well-as-feeling/"}, {"t": "MAAT conference", "u": "https://www.maat.pt/en/event/international-conference-art-and-health"}]'
+       data-mp4="images/oscillation-film.mp4"
+       data-cat-label="KINETIC SCULPTURE / SCIENTIFIC"
+       data-year="2023"
+       data-desc="Moving sculpture exhibited as part of the Scientific Arts Lab, University of Galway. Subject of a co-authored scientific paper. Presented at the 2023 International Conference on Art and Health, MAAT Lisbon. Featured in RTÉ media coverage.">
+    <video src="images/oscillation-loop.mp4" poster="images/oscillation-loop.jpg" muted loop playsinline preload="metadata" aria-label="Oscillation: the cassette sculpture with a dandelion drawing itself on the screen behind"></video>
+    <div class="grid-overlay">
+      <div class="overlay-cat">KINETIC SCULPTURE</div>
+      <div class="overlay-title">Oscillation</div>
+      <div class="overlay-year">2023</div>
+    </div>
+  </div>
+
+  <div class="grid-item tall" data-cat="av"
+       data-title="Audioreactive VJ sets"
+       data-cat-label="AV / LIVE PERFORMANCE"
+       data-year="Ongoing"
+       data-mp4="images/vj-gigs-film.mp4"
+       data-desc="Audioreactive visuals for live performance contexts. Particle systems, generative geometry and point clouds driven live by the music.">
+    <video poster="images/vj-tent-loop.jpg" muted loop playsinline preload="metadata" aria-label="Live visuals: a festival tent roof, gigs, club nights and festival crowds">
+      <source src="images/vj-tent-loop-sm.mp4" type="video/mp4" media="(max-width: 560px)">
+      <source src="images/vj-tent-loop.mp4" type="video/mp4">
+    </video>
+    <div class="grid-overlay">
+      <div class="overlay-cat">AV / LIVE PERFORMANCE</div>
+      <div class="overlay-title">Audioreactive VJ sets</div>
+      <div class="overlay-year">Ongoing</div>
+    </div>
+  </div>
+
+  <div class="grid-item tall" data-cat="av"
+       data-title="Live performance"
+       data-links='[{"t": "Galway Advertiser", "u": "https://advertiser.ie/galway/article/150124/performing-arts-for-all-the-senses"}]'
+       data-cat-label="AV / LIVE PERFORMANCE"
+       data-year="2024"
+       data-desc="Live audiovisual performance centred on SYNAESTHESIA, an event series where sound and image are synthesised together on stage with no separation between musician and visual artist. At its heart is a custom laser harp, designed and engineered from the ground up: interrupting its beams plays audio and drives the live visuals simultaneously, combining laser sensing with MIDI output and real-time visual synthesis.">
+    <video poster="images/synaesthesia-harp.jpg" muted loop playsinline preload="metadata" aria-label="The laser harp being played through blue haze during a live performance">
+      <source src="images/synaesthesia-harp-loop-sm.mp4" type="video/mp4" media="(max-width: 560px)">
+      <source src="images/synaesthesia-harp-loop.mp4" type="video/mp4">
+    </video>
+    <div class="grid-overlay">
+      <div class="overlay-cat">AV / LIVE PERFORMANCE</div>
+      <div class="overlay-title">Live performance</div>
+      <div class="overlay-year">2024</div>
+    </div>
+  </div>
+
+  <div class="grid-item square" data-cat="gallery"
+       data-title="CREW Residency"
+       data-cat-label="GALLERY / RESIDENCY"
+       data-year="2024"
+       data-desc="Selected as one of four practitioners for the Creative Residency at CREW, Galway's digital and creative innovation hub at the ATU campus. The residency, run with Galway Culture Company, supported new TouchDesigner work (point cloud landscapes and real-time generative scenes) alongside industry mentorship and a creative bursary.">
+    <img src="images/crew-residency.jpg" alt="TouchDesigner session from the CREW residency: a woodland point cloud inside a node network" loading="lazy">
+    <div class="grid-overlay">
+      <div class="overlay-cat">GALLERY / RESIDENCY</div>
+      <div class="overlay-title">CREW Residency</div>
+      <div class="overlay-year">2024</div>
+    </div>
+  </div>
+
+  <div class="grid-item square" data-cat="av"
+       data-title="Point cloud studies"
+       data-cat-label="AV / RESEARCH"
+       data-year="2024–2025"
+       data-desc="Ongoing exploration of point cloud rendering as an artistic medium. LiDAR scans of trees, landscapes and organisms, processed and rendered with bloom, particle systems, and real-time manipulation.">
+    <video poster="images/point-cloud-red.jpg" muted loop playsinline preload="metadata" aria-label="Point clouds of trees: a red scanned ash with survey markers and a lit woodland">
+      <source src="images/point-cloud-loop-sm.mp4" type="video/mp4" media="(max-width: 560px)">
+      <source src="images/point-cloud-loop.mp4" type="video/mp4">
+    </video>
+    <div class="grid-overlay">
+      <div class="overlay-cat">AV / RESEARCH</div>
+      <div class="overlay-title">Point cloud studies</div>
+      <div class="overlay-year">2024–2025</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <div class="lb-img-wrap" id="lb-media"></div>
+    <div class="lb-meta">
+      <div>
+        <div class="lb-cat" id="lb-cat"></div>
+        <div class="lb-title" id="lb-title"></div>
+        <div class="lb-desc" id="lb-desc"></div>
+        <div class="lb-links" id="lb-links"></div>
+      </div>
+      <div class="lb-close" onclick="closeLightboxBtn()">[ close ]</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-copy">© Conor Maloney · Final Animal</div>
+  <div class="footer-links">
+    <a href="mailto:conor@finalanimal.com">conor@finalanimal.com</a>
+    <a href="https://www.instagram.com/final_animal/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@final_animal" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</footer>
+
+<script>
+// ── FILTER ──
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.grid-item').forEach(item => {
+      const match = f === 'all' || item.dataset.cat === f;
+      item.classList.toggle('hidden', !match);
+    });
+  });
+});
+
+// ── HAND INSTRUMENT PANEL ──
+(() => {
+  const panel = document.getElementById('hand-instrument');
+  const loop = panel.querySelector('video');
+  const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
+  const full = document.getElementById('feature-full');
+  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) full.style.display = 'none';
+  document.getElementById('feature-play').addEventListener('click', () => {
+    // The instrument gets its own page on every device: the address changes,
+    // Back returns here, and its ✕ comes back to this page.
+    location.href = 'instrument/'; return;
+    const f = document.createElement('iframe');
+    f.src = 'instrument/?embed';
+    f.allow = 'camera; autoplay; fullscreen';
+    f.title = 'Motion Instrument';
+    panel.appendChild(f);
+    panel.dataset.live = '';
+    loop.pause();
+    f.focus();
+  });
+  document.getElementById('feature-close').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    const f = panel.querySelector('iframe');
+    if (f) f.remove();                 // stops the camera and the sound
+    delete panel.dataset.live;
+    loop.play().catch(() => {});
+  });
+  full.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (panel.requestFullscreen || panel.webkitRequestFullscreen).call(panel);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    full.textContent = document.fullscreenElement ? 'EXIT FULL SCREEN' : 'FULL SCREEN';
+  });
+})();
+
+// ── TILE VIDEOS: only the tile in focus moves ──
+// Mouse: the tile under the cursor plays; with no tile under it, the first
+// video tile (Funeral for Ashes) plays. Touch: the tile most in view plays.
+(() => {
+  const vids = [...document.querySelectorAll('.grid-item video')];
+  if (!vids.length) return;
+  const only = target => vids.forEach(v => {
+    if (v === target) { const p = v.play(); if (p) p.catch(() => {}); v.classList.add('playing'); }
+    else { v.pause(); v.classList.remove('playing'); }
+  });
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const home = vids[0];
+    document.querySelectorAll('.grid-item').forEach(it => {
+      const v = it.querySelector('video');
+      it.addEventListener('mouseenter', () => only(v || null));
+      it.addEventListener('mouseleave', () => only(home));
+    });
+    only(home);
+  } else {
+    const seen = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => seen.set(e.target, e.intersectionRatio));
+      let best = null, top = 0.6;
+      seen.forEach((r, v) => { if (r > top) { best = v; top = r; } });
+      only(best);
+    }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 0.9, 1] });
+    vids.forEach(v => io.observe(v));
+  }
+})();
+
+// ── LIGHTBOX ──
+document.querySelectorAll('.grid-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const lb = document.getElementById('lightbox');
+    const media = document.getElementById('lb-media');
+    const videoId = item.dataset.video;
+
+    document.getElementById('lb-cat').textContent   = item.dataset.catLabel || '';
+    document.getElementById('lb-title').textContent = item.dataset.title    || '';
+    document.getElementById('lb-desc').textContent  = item.dataset.desc     || '';
+    // "More" links: open in a new tab so this page stays open behind them.
+    const more = document.getElementById('lb-links');
+    more.innerHTML = '';
+    try {
+      JSON.parse(item.dataset.links || '[]').forEach(l => {
+        const a = document.createElement('a');
+        a.href = l.u; a.textContent = l.t; a.target = '_blank'; a.rel = 'noopener';
+        more.appendChild(a);
+      });
+    } catch (e) {}
+
+    media.innerHTML = '';
+
+    if (item.dataset.mp4) {
+      const v = document.createElement('video');
+      v.className = 'lb-mp4';
+      v.src = item.dataset.mp4;
+      v.controls = true; v.autoplay = true; v.playsInline = true;
+      media.appendChild(v);
+    } else if (videoId) {
+      const iframe = document.createElement('iframe');
+      iframe.className = 'lb-video';
+      // YouTube private videos: use nocookie embed
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      media.appendChild(iframe);
+    } else {
+      const img = item.querySelector('img');
+      if (img) {
+        const i = document.createElement('img');
+        i.src = img.src; i.alt = item.dataset.title;
+        i.style.width = '100%'; i.style.display = 'block';
+        media.appendChild(i);
+      } else {
+        // show placeholder svg scaled up
+        const ph = item.querySelector('.grid-placeholder');
+        if (ph) {
+          const clone = ph.cloneNode(true);
+          clone.style.aspectRatio = '16/9';
+          clone.style.marginBottom = '0';
+          media.appendChild(clone);
+        }
+      }
+    }
+
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightboxBtn();
+}
+function closeLightboxBtn() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lb-media').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightboxBtn(); });
+</script>
+<script>
+(function(){var b=document.querySelector('.banner');function f(){document.documentElement.style.setProperty('--bh',(b.offsetHeight+3)+'px')}f();addEventListener('resize',f);})();
+</script>
+<script defer src="instrument-prefetch.js"></script>
 </body>
 </html>

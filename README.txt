@@ -4,7 +4,7 @@ A plain static site. No build step, no dependencies. Edit the HTML, push, it dep
 
 ## Files
 
-- `index.html`: hero landing page with looping background video
+- `index.html`: homepage = name header + Motion Instrument panel + the work grid
 - `work.html`: filterable portfolio grid with lightbox
 - `about.html`: biography and selected works
 - `contact.html`: contact details
