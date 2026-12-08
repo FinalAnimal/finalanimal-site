@@ -1,20 +1,20 @@
-# finalanimal.com — site files
+# finalanimal.com site files
 
 A plain static site. No build step, no dependencies. Edit the HTML, push, it deploys.
 
 ## Files
 
-- `index.html`   — hero landing page with looping background video
-- `work.html`    — filterable portfolio grid with lightbox
-- `about.html`   — biography and selected works
-- `contact.html` — contact details
-- `404.html`     — not-found page
-- `style.css`    — shared variables and base styles
-- `Assets/`      — media. See "Background video" below.
+- `index.html`: hero landing page with looping background video
+- `work.html`: filterable portfolio grid with lightbox
+- `about.html`: biography and selected works
+- `contact.html`: contact details
+- `404.html`: not-found page
+- `style.css`: shared variables and base styles
+- `Assets/`: media. See "Background video" below.
 
 Everything the site needs to run is committed to this repo. There is no build
 step and nothing is fetched at deploy time, so copying the repo contents to any
-static host or VPS docroot is sufficient — the video comes with it.
+static host or VPS docroot is sufficient, the video comes with it.
 
 ## Hosting
 
@@ -26,13 +26,13 @@ connected to the GitHub repo `FinalAnimal/finalanimal-site`.
   Build command:          (none)
   Build output directory: /
 
-Pushing to `main` triggers a deploy automatically. There is nothing to build —
+Pushing to `main` triggers a deploy automatically. There is nothing to build -
 Cloudflare serves the files exactly as they are in the repo.
 
 Project URL:  https://finalanimal-site.pages.dev
 Live site:    https://finalanimal.com  (and www)
 
-## DNS — read this before changing anything
+## DNS, read this before changing anything
 
 The domain is registered through Bluehost (registrar of record: Network Solutions)
 but DNS is served by **Cloudflare**. Nameservers:
@@ -42,11 +42,11 @@ but DNS is served by **Cloudflare**. Nameservers:
 
 IMPORTANT: in the Bluehost domain panel these must stay set to *custom*
 nameservers. If the domain is switched back to "using default nameservers",
-Bluehost reasserts ns1/ns2.bluehost.com and the site goes down — this is exactly
+Bluehost reasserts ns1/ns2.bluehost.com and the site goes down, this is exactly
 what happened on 31 July 2026, when finalanimal.com started serving a Bluehost
 WordPress starter page instead of this site.
 
-### Email lives on Bluehost — do not proxy it
+### Email lives on Bluehost, do not proxy it
 
 conor@finalanimal.com is hosted on Bluehost, not Cloudflare. These records must
 stay set to **DNS only** (grey cloud) in the Cloudflare dashboard. If any of them
@@ -61,7 +61,7 @@ proxy only carries HTTP/HTTPS:
   TXT     SPF                -> v=spf1 a mx include:websitewelcome.com ~all
   TXT     default._domainkey -> DKIM key
 
-Only the apex (`finalanimal.com`) and `www` should be Proxied — those are the two
+Only the apex (`finalanimal.com`) and `www` should be Proxied, those are the two
 that point at Pages.
 
 ## Cloudflare settings worth knowing
@@ -113,17 +113,17 @@ near-black:
   --bg          #080808    near-black
 
 Fonts via Google Fonts (already linked):
-  Cormorant Garamond — display/headings
-  Inter              — labels, nav, small caps details
+  Cormorant Garamond: display/headings
+  Inter: labels, nav, small caps details
 
 ## Background video (homepage)
 
 The landing page background is a muted, looping video. Files:
 
-  Assets/GSTest_Small.mov     master, as exported — 1920x1080 60fps, 12.8 MB.
+  Assets/GSTest_Small.mov     master, as exported, 1920x1080 60fps, 12.8 MB.
                               Not used by the site. Kept here as the source to
                               re-encode from.
-  Assets/video/hero.mp4       what the page actually plays — 6.8 MB
+  Assets/video/hero.mp4       what the page actually plays, 6.8 MB
   Assets/video/hero-poster.jpg  first frame, shown before the video paints
 
 The markup is the <video> element at the top of <body> in index.html; the paths
@@ -141,7 +141,7 @@ H.264 MP4. To re-encode after replacing the master:
 
   ffmpeg -i Assets/GSTest_Small.mov -frames:v 1 -q:v 4 Assets/video/hero-poster.jpg
 
-  -an -sn -dn      strips audio and the timecode track — a background loop is
+  -an -sn -dn      strips audio and the timecode track, a background loop is
                    muted anyway, and the master's audio was uncompressed PCM
   +faststart       moves the index to the front so playback starts before the
                    whole file has downloaded
@@ -150,7 +150,7 @@ H.264 MP4. To re-encode after replacing the master:
                    WebM was tried and came out *larger* than the MP4, so the
                    site ships MP4 only.
 
-Keep it under 25 MiB — that is Cloudflare Pages' per-file limit.
+Keep it under 25 MiB, that is Cloudflare Pages' per-file limit.
 
 Legibility: the video sits under `.hero-scrim`, a dark gradient that keeps the
 bone-coloured type readable over bright frames. The ENTER button carries its own
@@ -172,6 +172,6 @@ Copy any .grid-item block in work.html and update:
   data-video="youtubeID"  (optional)
 
 Size variants (add as a class on .grid-item):
-  .tall   — 2:3 portrait
-  .wide   — 16:9 landscape
-  .square — 1:1 (default)
+  .tall: 2:3 portrait
+  .wide: 16:9 landscape
+  .square: 1:1 (default)
