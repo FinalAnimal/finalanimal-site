@@ -198,6 +198,12 @@
       transition: color .3s;
     }
     .footer-links a:hover { color: var(--accent); }
+
+    /* ── PHOTO BANNER ── */
+    .about-photo{height:52vh;height:52svh;min-height:260px;background:#080808 url("Assets/hero.jpg") center 45%/cover no-repeat;position:relative}
+    .about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.85) 0%,rgba(8,8,8,.2) 30%,rgba(8,8,8,.2) 60%,#080808 100%)}
+    .about-photo + .page{padding-top:0;margin-top:-72px;position:relative}
+    @media (max-width:560px){.about-photo{height:40svh;background-image:url("Assets/hero-phone.jpg")}.about-photo + .page{margin-top:-48px}}
   </style>
 </head>
 <body>
@@ -212,6 +218,8 @@
     <a href="contact.html">Contact</a>
   </div>
 </nav>
+
+<div class="about-photo" role="img" aria-label="Oscillation, a sculpture by Conor Maloney, on a table outdoors"></div>
 
 <main class="page">
   <div class="eyebrow">AUDIOVISUAL ARTIST · GALWAY, IRELAND</div>
