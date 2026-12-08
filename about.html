@@ -201,9 +201,10 @@
 
     /* ── PHOTO BANNER ── */
     .about-photo{height:52vh;height:52svh;min-height:260px;background:#080808 url("Assets/hero.jpg") center 45%/cover no-repeat;position:relative}
-    .about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.85) 0%,rgba(8,8,8,.2) 30%,rgba(8,8,8,.2) 60%,#080808 100%)}
+    .about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.9) 0%,rgba(8,8,8,.3) 30%,rgba(8,8,8,.3) 50%,#080808 92%)}
+    .nav-links a,.nav-logo{text-shadow:0 1px 6px rgba(8,8,8,.95)}
     .about-photo + .page{padding-top:0;margin-top:-72px;position:relative}
-    @media (max-width:560px){.about-photo{height:40svh;background-image:url("Assets/hero-phone.jpg")}.about-photo + .page{margin-top:-48px}}
+    @media (max-width:560px){.about-photo{height:40svh}.about-photo::after{background:linear-gradient(to bottom,rgba(8,8,8,.92) 0%,rgba(8,8,8,.75) 30%,rgba(8,8,8,.3) 55%,#080808 95%)}.nav-links a{color:var(--accent)}.about-photo + .page{margin-top:-48px}}
   </style>
 </head>
 <body>
