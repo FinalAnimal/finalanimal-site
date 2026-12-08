@@ -162,10 +162,10 @@
     if (small !== lastSmall) {
       lastSmall = small;
       const howtoOp = byId(OPS.howto);
-      if (howtoOp) howtoOp.enabled = !small;
+      if (howtoOp) howtoOp.enabled = false;           // no how-to lines over the picture
     }
     const below = (vh - h) / 2;                    // free space under the picture
-    $('howto').hidden = !small || below < 24 + $('howto').offsetHeight;
+    $('howto').hidden = true;                      // no how-to lines under it either
     $('howto').style.bottom = Math.max(12, (below - $('howto').offsetHeight) / 2) + 'px';
     if (!baseScale) baseScale = new Map(OPS.labels.map(byId).filter(Boolean).map(o => [o, o.getPortByName('Scale').get()]));
     const up = Math.min(1.8, Math.max(1, 540 / h));
