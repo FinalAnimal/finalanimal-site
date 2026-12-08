@@ -498,7 +498,10 @@
 
 
 <section class="feature" id="hand-instrument" aria-label="Motion Instrument">
-  <video src="images/hand-instrument.mp4" poster="images/hand-instrument.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video poster="images/hand-instrument-wide.jpg" autoplay muted loop playsinline aria-hidden="true">
+    <source src="images/hand-instrument-phone.mp4" type="video/mp4" media="(max-width: 560px)">
+    <source src="images/hand-instrument.mp4" type="video/mp4">
+  </video>
   <div class="feature-ui">
     <button class="feature-play" id="feature-play">PLAY <span class="arrow">→</span></button>
     <div class="feature-line">Play it with your hands. Uses your camera.</div>
