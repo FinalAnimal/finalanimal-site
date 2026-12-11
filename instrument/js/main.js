@@ -41,13 +41,13 @@ const COLORS = { melody: '#ffb454', chord: '#5ad1e6', fg: '#f2efe7', dim: '#aaa5
 const HOWTO = {
   two: [
     ['melody', 'Right hand plays the tune. Raise it for higher notes and close it to go quiet.'],
-    ['melody', 'Pinch thumb and finger for a bell. Twist the hand for vibrato, push it toward the camera to brighten.'],
+    ['melody', 'Twist the hand for vibrato. Push it toward the camera to brighten.'],
     ['chord', 'Left hand plays chords, chosen by its height. Open it to swell them in, close it to fade them.'],
     ['chord', 'Move the left hand right for more reverb.'],
   ],
   one: [
     ['melody', 'Your hand plays the tune. Raise it for higher notes and close it to go quiet.'],
-    ['melody', 'Pinch thumb and finger for a bell. Twist the hand for vibrato, push it toward the camera to brighten.'],
+    ['melody', 'Twist the hand for vibrato. Push it toward the camera to brighten.'],
     ['chord', 'Chords follow the tune on their own.'],
   ],
 };
